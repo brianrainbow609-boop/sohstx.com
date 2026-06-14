@@ -1,132 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SohStx</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heartland Tire & Treads | Lincoln, NE</title>
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0b0f14;
-    color: #e6e6e6;
-}
+  <style>
+    /* ── Reset & Tokens ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange:   #E8520A;
+      --orange-dk:#BF400A;
+      --steel:    #1C2229;
+      --steel-md: #2E3A46;
+      --steel-lt: #4A5A68;
+      --smoke:    #F2F4F5;
+      --white:    #FFFFFF;
+      --text:     #1C2229;
+      --muted:    #5A6A78;
+      --border:   #D4D9DE;
+      --font-display: 'Arial Narrow', 'Impact', 'Haettenschweiler', Arial, sans-serif;
+      --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      --nav-h: 68px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); background: var(--white); line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
 
-/* HEADER WITH IMAGE */
-header {
-    height: 420px;
-    background: url("images/SohStxhead.jpg") center center/cover no-repeat;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
+    /* ── Nav ────────────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 999;
+      background: var(--steel);
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 5%;
+      gap: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .6rem;
+      flex-shrink: 0;
+    }
+    .nav-logo svg { width: 36px; height: 36px; }
+    .nav-logo-text { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: var(--white); letter-spacing: .03em; line-height: 1.1; }
+    .nav-logo-text span { color: var(--orange); display: block; }
+    .nav-links { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+    .nav-item { position: relative; }
+    .nav-link {
+      font-family: var(--font-body); font-size: .85rem; font-weight: 600; letter-spacing: .04em;
+      text-transform: uppercase; color: rgba(255,255,255,.82);
+      padding: .5rem .75rem; border-radius: 4px;
+      transition: color .15s, background .15s;
+      display: flex; align-items: center; gap: .3rem;
+      cursor: pointer; white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--white); background: rgba(255,255,255,.08); }
+    .nav-link .caret { font-size: .65rem; opacity: .7; transition: transform .2s; }
+    .nav-item:hover .caret { transform: rotate(180deg); }
+    .dropdown {
+      display: none; position: absolute; top: calc(100% + 4px); left: 0;
+      background: var(--white); min-width: 200px; border-radius: 6px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.18); padding: .5rem 0;
+      border-top: 3px solid var(--orange);
+    }
+    .nav-item:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block; padding: .55rem 1.1rem;
+      font-size: .85rem; color: var(--text); font-weight: 500;
+      transition: background .12s, color .12s;
+    }
+    .dropdown a:hover { background: var(--smoke); color: var(--orange); }
+    .nav-cta {
+      background: var(--orange); color: var(--white) !important;
+      padding: .5rem 1.1rem; border-radius: 4px;
+      font-weight: 700;
+    }
+    .nav-cta:hover { background: var(--orange-dk) !important; }
 
-header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.55);
-}
+    /* ── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--steel);
+      min-height: 520px;
+      display: flex; align-items: center;
+    }
+    /* Diagonal accent */
+    .hero::after {
+      content: '';
+      position: absolute; right: -60px; top: 0; bottom: 0;
+      width: 55%;
+      background: var(--steel-md);
+      clip-path: polygon(14% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    /* Photo placeholder */
+    .hero-img-box {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 52%;
+      z-index: 1;
+      background: linear-gradient(120deg, #2a3b49 0%, #1a2830 100%);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-img-box img {
+      width: 100%; height: 100%; object-fit: cover; opacity: .55;
+    }
+    .hero-img-placeholder {
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.3);
+    }
+    .hero-img-placeholder svg { width: 56px; height: 56px; opacity: .4; }
+    .hero-img-placeholder p { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 5rem 5%;
+      max-width: 560px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-display); font-size: .95rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: .75rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(2.6rem, 5.5vw, 4rem); line-height: .95;
+      color: var(--white); letter-spacing: .01em; margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+    .hero h1 em { color: var(--orange); font-style: normal; }
+    .hero-sub {
+      font-size: 1rem; color: rgba(255,255,255,.72); max-width: 420px;
+      line-height: 1.65; margin-bottom: 2rem;
+    }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-body); font-weight: 700; border-radius: 4px; transition: background .15s, transform .12s; cursor: pointer; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--orange); color: var(--white); padding: .85rem 1.75rem; font-size: .95rem; letter-spacing: .03em; }
+    .btn-primary:hover { background: var(--orange-dk); }
+    .btn-ghost { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.35); padding: .8rem 1.5rem; font-size: .95rem; }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-header h1 {
-    position: relative;
-    font-size: 4rem;
-    letter-spacing: 6px;
-    margin: 0;
-}
+    /* ── Trust Bar ──────────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--orange);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .trust-item {
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+      border-right: 1px solid rgba(255,255,255,.22);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .trust-text strong { display: block; font-size: .9rem; font-weight: 700; color: var(--white); line-height: 1.2; }
+    .trust-text span { font-size: .78rem; color: rgba(255,255,255,.8); }
 
-header p {
-    position: relative;
-    margin-top: 10px;
-    font-size: 1.1rem;
-    opacity: 0.85;
-}
+    /* ── Section Basics ─────────────────────────────────────────── */
+    section { padding: 5rem 5%; }
+    .section-label {
+      font-family: var(--font-display); font-size: .85rem; font-weight: 700;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--orange);
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; line-height: 1.05; text-transform: uppercase;
+      color: var(--steel); margin-bottom: 1rem;
+    }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 540px; line-height: 1.65; }
 
-/* NAV */
-nav {
-    background: #121821;
-    padding: 12px;
-    text-align: center;
-}
+    /* ── Services ───────────────────────────────────────────────── */
+    .services { background: var(--smoke); }
+    .services-header { margin-bottom: 3rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: var(--white); border-radius: 8px;
+      padding: 1.75rem 1.5rem;
+      border-bottom: 3px solid transparent;
+      transition: border-color .2s, box-shadow .2s, transform .15s;
+      position: relative; overflow: hidden;
+    }
+    .service-card:hover { border-bottom-color: var(--orange); box-shadow: 0 6px 24px rgba(0,0,0,.09); transform: translateY(-3px); }
+    .service-icon {
+      width: 48px; height: 48px; background: var(--steel);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+    .service-icon svg { width: 24px; height: 24px; fill: var(--orange); }
+    .service-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; margin-bottom: .5rem; }
+    .service-card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .service-card .service-link { display: inline-block; margin-top: 1rem; font-size: .82rem; font-weight: 700; color: var(--orange); letter-spacing: .04em; text-transform: uppercase; }
+    .service-card .service-link:hover { text-decoration: underline; }
 
-nav a {
-    color: #e6e6e6;
-    text-decoration: none;
-    margin: 0 14px;
-    font-weight: bold;
-}
+    /* ── About / Photo split ────────────────────────────────────── */
+    .about { background: var(--white); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .photo-stack { position: relative; height: 400px; }
+    .photo-main {
+      position: absolute; top: 0; left: 0; right: 40px; bottom: 40px;
+      background: var(--smoke); border-radius: 8px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-accent {
+      position: absolute; right: 0; bottom: 0; width: 55%; height: 55%;
+      background: var(--orange); border-radius: 8px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-placeholder {
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: var(--muted);
+    }
+    .photo-accent .photo-placeholder { color: rgba(255,255,255,.7); }
+    .photo-placeholder svg { width: 40px; height: 40px; opacity: .5; }
+    .photo-placeholder p { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+    .about-text .section-title { margin-bottom: 1.25rem; }
+    .about-text p { font-size: .95rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+    .stat-row { display: flex; gap: 2rem; margin: 2rem 0; }
+    .stat { }
+    .stat-num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 800; color: var(--orange); line-height: 1; }
+    .stat-desc { font-size: .8rem; font-weight: 600; color: var(--steel-lt); text-transform: uppercase; letter-spacing: .06em; }
 
-nav a:hover {
-    color: #5eb6ff;
-}
+    /* ── Brands ─────────────────────────────────────────────────── */
+    .brands { background: var(--steel); padding: 3.5rem 5%; }
+    .brands-label { font-family: var(--font-display); font-size: .85rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.4); text-align: center; margin-bottom: 2rem; }
+    .brands-row { display: flex; justify-content: center; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+    .brand-pill {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px; padding: .75rem 1.75rem;
+      font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+      color: rgba(255,255,255,.55); letter-spacing: .08em; text-transform: uppercase;
+      transition: background .15s, color .15s;
+    }
+    .brand-pill:hover { background: rgba(255,255,255,.12); color: var(--white); }
 
-/* CONTENT */
-section {
-    max-width: 1000px;
-    margin: auto;
-    padding: 40px 20px;
-}
+    /* ── Reviews ────────────────────────────────────────────────── */
+    .reviews { background: var(--smoke); }
+    .reviews-header { margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+    .rating-summary { display: flex; align-items: center; gap: .75rem; }
+    .big-rating { font-family: var(--font-display); font-size: 3.5rem; font-weight: 800; color: var(--steel); line-height: 1; }
+    .stars { color: var(--orange); font-size: 1.3rem; letter-spacing: .05em; }
+    .rating-count { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .review-card {
+      background: var(--white); border-radius: 8px; padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    .review-stars { color: var(--orange); font-size: .95rem; margin-bottom: .75rem; }
+    .review-text { font-size: .9rem; color: var(--text); line-height: 1.65; margin-bottom: 1rem; }
+    .review-author { display: flex; align-items: center; gap: .6rem; }
+    .review-avatar { width: 34px; height: 34px; background: var(--steel); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--orange); flex-shrink: 0; }
+    .review-name { font-size: .85rem; font-weight: 600; }
+    .review-date { font-size: .75rem; color: var(--muted); }
 
-.card {
-    background: #151d29;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-}
+    /* ── Appointment CTA ────────────────────────────────────────── */
+    .appt {
+      background: var(--steel);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+      padding: 4rem 5%;
+    }
+    .appt-text h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; text-transform: uppercase; color: var(--white); line-height: 1.05; margin-bottom: .75rem; }
+    .appt-text h2 em { color: var(--orange); font-style: normal; }
+    .appt-text p { color: rgba(255,255,255,.65); font-size: .95rem; max-width: 460px; }
+    .appt-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-lg { padding: 1rem 2.25rem; font-size: 1rem; }
 
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #121821;
-    margin-top: 40px;
-}
-</style>
+    /* ── Hours & Location ───────────────────────────────────────── */
+    .location { background: var(--white); }
+    .location-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .location h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid var(--border); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: .65rem 0; font-size: .9rem; }
+    .hours-table td:first-child { color: var(--muted); font-weight: 600; width: 40%; }
+    .hours-table td:last-child { font-weight: 500; }
+    .closed { color: var(--muted) !important; font-style: italic; }
+    .info-block { display: flex; gap: .75rem; margin-bottom: 1.25rem; align-items: flex-start; }
+    .info-icon { width: 36px; height: 36px; background: var(--orange); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .1rem; }
+    .info-icon svg { width: 18px; height: 18px; fill: var(--white); }
+    .info-body strong { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .15rem; }
+    .info-body span { font-size: .88rem; color: var(--muted); }
+    .map-placeholder {
+      background: var(--smoke); border-radius: 8px; margin-top: 1.5rem;
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      border: 2px dashed var(--border);
+      color: var(--muted); text-align: center;
+      flex-direction: column; gap: .4rem;
+    }
+    .map-placeholder svg { width: 32px; height: 32px; opacity: .4; }
+    .map-placeholder p { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
 
+    /* ── Footer ─────────────────────────────────────────────────── */
+    .footer { background: #111820; padding: 3rem 5% 1.5rem; }
+    .footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 3rem; }
+    .footer-brand p { font-size: .85rem; color: rgba(255,255,255,.45); line-height: 1.7; margin-top: .75rem; max-width: 240px; }
+    .footer-col h4 { font-family: var(--font-display); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.35); margin-bottom: 1rem; }
+    .footer-col a { display: block; font-size: .87rem; color: rgba(255,255,255,.55); margin-bottom: .5rem; transition: color .15s; }
+    .footer-col a:hover { color: var(--orange); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.28); }
+    .footer-bottom a { color: rgba(255,255,255,.4); margin-left: 1rem; font-size: .78rem; }
+    .footer-bottom a:hover { color: var(--orange); }
+
+    /* ── Announcement bar ───────────────────────────────────────── */
+    .announce-bar {
+      background: var(--orange-dk); text-align: center;
+      padding: .55rem 1rem;
+      font-size: .82rem; font-weight: 600; color: var(--white); letter-spacing: .03em;
+    }
+    .announce-bar a { text-decoration: underline; color: var(--white); }
+
+    /* ── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero::after, .hero-img-box { display: none; }
+      .hero-content { max-width: 100%; }
+      .trust-bar { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-right: none; }
+      .about-inner, .location-inner { grid-template-columns: 1fr; }
+      .photo-stack { height: 280px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .trust-bar { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.22); }
+      .footer-inner { grid-template-columns: 1fr; }
+      section { padding: 3.5rem 5%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-    <div>
-        <h1>SOHSTX</h1>
-        <p>Start of Header • Start of Text</p>
-    </div>
-</header>
+  <!-- Announcement Bar -->
+  <div class="announce-bar">
+    🔧 &nbsp;Currently accepting walk-ins — <a href="#appointment">Schedule your appointment online</a> and skip the wait.
+  </div>
 
-<nav>
-    <a href="/">Home</a>
-    <a href="/tunnel/">The Tunnel</a>
-    <a href="/projects/">Projects</a>
-    <a href="/blog/">Blog</a>
-    <a href="/contact/">Contact</a>
-</nav>
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="#" class="nav-logo" aria-label="Heartland Tire & Treads Home">
+      <!-- Tire SVG icon -->
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="17" stroke="#E8520A" stroke-width="2"/>
+        <circle cx="18" cy="18" r="9" fill="none" stroke="#E8520A" stroke-width="2"/>
+        <circle cx="18" cy="18" r="3.5" fill="#E8520A"/>
+        <line x1="18" y1="1" x2="18" y2="9" stroke="#E8520A" stroke-width="2"/>
+        <line x1="18" y1="27" x2="18" y2="35" stroke="#E8520A" stroke-width="2"/>
+        <line x1="1" y1="18" x2="9" y2="18" stroke="#E8520A" stroke-width="2"/>
+        <line x1="27" y1="18" x2="35" y2="18" stroke="#E8520A" stroke-width="2"/>
+      </svg>
+      <div class="nav-logo-text">Heartland<span>Tire & Treads</span></div>
+    </a>
 
-<section>
-
-    <div class="card">
-        <h2>Welcome</h2>
-        <p>
-            SohStx is a system of ideas built around structure, signal, and interpretation.
-            It blends computing language (SOH / STX / ETX) with human systems: thought, memory, and persistence.
-        </p>
-    </div>
-
-    <div class="card">
-        <h2>Current Focus</h2>
-        <p>
-            Software projects, industrial tire inspection systems, AI tools, and experimental interfaces
-            between human decision-making and structured data.
-        </p>
-    </div>
-
-</section>
-
-<footer>
-    © 2026 SohStx.com
-</footer>
-
-</body>
-</html>
+    <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-link">Services <span class="caret">▾</span></span>
+        <div class="dropdown">
+          <a href="#">Tire Sales & Installation</a>
+          <a href="#">Tire Rotation</a>
+          <a href="#">Wheel Alignment</a>
+          <a href="#">Flat Tire Repair</a>
+          <a href="#">Brake Service</a>
+          <a href="#">Oil Change</a>
+          <a href="#">Fleet Services</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-link">Tires <span class="caret">▾</span></span>
+        <div class="dropdown">
+          <a href="#">Passenger Tires</a>
+          <a href="#">Truck & SUV Tires</a>
+          <a href="#">Commercial Tires</a>
+          <a href="#">Agricultural Tires</a>
+          <a href="#">Industrial & Forklift</a>
+          <a href="#">Seasonal Tires</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-link">Brands <span class="caret">▾</span></span>
+        <div class="dropdown">
+          <a href="#">Michelin</a>
+          <a href="#">Goodyear</a>
+          <a href="#">BF Goodrich</a>
+          <a href="#">Firestone</a>
+          <a href="#">Cooper</a>
+          <a href="#">Hankook</a
